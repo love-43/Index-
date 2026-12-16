@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Arial,sans-serif;color:#fff;background:radial-gradient(circle at center,#51162f 0%,#210b20 48%,#07030d 100%)}
+.container{position:relative;z-index:2;width:min(92%,520px);padding:24px}
+.step,#question,#answer,#final{display:none;animation:appear .9s ease both}
+.step.active{display:block}
+h2{color:#ff8fc4;text-shadow:0 0 15px #ff1685}
+p{font-size:17px;line-height:1.6}
+button{border:0;border-radius:30px;padding:14px 22px;margin:9px 5px;color:#fff;font-size:16px;font-weight:bold;cursor:pointer;background:linear-gradient(45deg,#ed1680,#ff5c68);box-shadow:0 0 22px #ff168577}
+button:active{transform:scale(.96)}
+.icon{font-size:55px;animation:pulse 1.2s infinite alternate}
+#answer h1,#final h1{margin:14px 0;font-size:clamp(42px,12vw,76px);color:#ff79b8;text-shadow:0 0 12px #ff1685,0 0 32px #ff1685;animation:pulse 1s infinite alternate}
+.roses{font-size:clamp(30px,8vw,45px);letter-spacing:5px;margin:15px 0}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.85)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pulse{to{transform:scale(1.1);filter:drop-shadow(0 0 12px #ff4b9a)}}
+.petal{position:fixed;top:-45px;z-index:1;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(650deg);opacity:.1}}
+</style>
+</head>
+<body>
+<main class="container">
+  <section class="step active" id="step1">
+    <div class="icon">💌</div><h2>A Little Surprise</h2>
+    <p>Someone has a special message for you...</p>
+    <button onclick="nextStep(1)">Open Surprise ❤️</button>
+  </section>
+  <section class="step" id="step2">
+    <div class="icon">🌹</div><h2>Are You Ready?</h2>
+    <p>A little happiness is waiting for you.</p>
+    <button onclick="nextStep(2)">Yes, I'm Ready 💗</button>
+  </section>
+  <section class="step" id="step3">
+    <div class="icon">✨</div><h2>One Last Step</h2>
+    <p>Get ready to see your special message...</p>
+    <button onclick="showQuestion()">Reveal Surprise 💝</button>
+  </section>
+
+  <section id="question">
+    <div class="icon">🥺</div>
+    <h2>তুমি কি আমাকে মিস করছো?</h2>
+    <p>সত্যি করে উত্তর দিও! 💗</p>
+    <button onclick="showAnswer('MISS YOU TOO ❤️','🌹')">মিস করছি ❤️</button>
+    <button onclick="showAnswer('I LOVE YOU 💖','💞')">অনেক বেশি 🥰</button>
+    <button onclick="showAnswer('💔','💔')">মিস করছি না 🙈</button>
+  </section>
+
+  <section id="answer">
+    <div class="roses">🌹 🌸 🌹</div>
+    <div class="icon" id="answerIcon">💗</div>
+    <h1 id="answerText"></h1>
+    <div class="roses">🌷 🌺 🌷</div>
+    <button onclick="location.reload()">Replay ↻</button>
+  </section>
+</main>
+
+<script>
+function nextStep(current){
+  document.getElementById("step"+current).style.display="none";
+  document.getElementById("step"+(current+1)).style.display="block";
+}
+function showQuestion(){
+  document.getElementById("step3").style.display="none";
+  document.getElementById("question").style.display="block";
+}
+function showAnswer(message, symbol){
+  document.getElementById("question").style.display="none";
+  document.getElementById("answerText").textContent=message;
+  document.getElementById("answerIcon").textContent=symbol;
+  document.getElementById("answer").style.display="block";
+  startFlowers();
+}
+function startFlowers(){
+  const symbols=["🌹","🌸","🌺","🌷","💗","✨"];
+  setInterval(()=>{
+    const petal=document.createElement("span");
+    petal.className="petal";
+    petal.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    petal.style.left=Math.random()*100+"vw";
+    petal.style.fontSize=(18+Math.random()*20)+"px";
+    petal.style.animationDuration=(4+Math.random()*4)+"s";
+    petal.style.setProperty("--drift",(Math.random()*160-80)+"px");
+    document.body.appendChild(petal);
+    setTimeout(()=>petal.remove(),8500);
+  },220);
+}
+</script>
+</body>
+</html>
